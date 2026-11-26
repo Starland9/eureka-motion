@@ -164,8 +164,10 @@ Un point se donne par ses coordonnées `[x, y]` ou par l'identifiant d'un autre 
 même zone servant d'ancre (`point`, `object` ou `shape`).
 
 **Pictogrammes** (`object.kind`) : bibliothèque fermée dessinée au trait dans le style du
-design system (planète, lune, soleil, pomme, bille, bloc, ressort, personnage, pile, ampoule,
-résistance, bécher, molécule, cellule, feuille, pièce, panier…). Aucune image externe.
+design system : planète, lune, soleil, pomme, bille, bloc, ressort, personnage, pile, ampoule,
+résistance, bécher, molécule, cellule, feuille, pièce, panier, aimant, lentille, poulie,
+thermomètre, condensateur, voiture, atome, fiole, ADN, cœur, neurone, goutte, cône, dé, balance,
+ordinateur, base de données, banque (35 en tout). Aucune image externe.
 
 ### 4.2 Actions (`beats[].actions[].do`)
 
