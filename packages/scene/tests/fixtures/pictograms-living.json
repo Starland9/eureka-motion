@@ -1,0 +1,243 @@
+{
+  "language": "fr",
+  "payload": {
+    "version": 1,
+    "plan": {
+      "objective": "Contrôler le dessin des six pictogrammes de la planche C.",
+      "prerequisites": [],
+      "analogy": {
+        "name": "planche",
+        "mapping": "Chaque pictogramme est une vignette de planche de manuel."
+      },
+      "key_rule": {
+        "statement": "Le trait a la même épaisseur quelle que soit la taille du dessin."
+      },
+      "steps": [
+        {
+          "role": "example",
+          "intent": "Montrer la planche.",
+          "visual": "Six pictogrammes étiquetés."
+        }
+      ]
+    },
+    "params": [],
+    "model": {
+      "constants": [],
+      "derived": []
+    },
+    "scenes": [
+      {
+        "id": "plate_living",
+        "index": 0,
+        "role": "example",
+        "title": "Planche C — atome, vivant et chimie",
+        "layout": "figure",
+        "world": {
+          "x": [0, 36],
+          "y": [0, 15.5]
+        },
+        "elements": [
+          {
+            "id": "atom",
+            "slot": "figure",
+            "type": "object",
+            "kind": "atom",
+            "at": [6, 11.6],
+            "size": 3.8,
+            "label": "atome"
+          },
+          {
+            "id": "flask",
+            "slot": "figure",
+            "type": "object",
+            "kind": "flask",
+            "at": [18, 11.6],
+            "size": 3.8,
+            "label": "fiole"
+          },
+          {
+            "id": "dna",
+            "slot": "figure",
+            "type": "object",
+            "kind": "dna",
+            "at": [30, 11.6],
+            "size": 3.8,
+            "label": "ADN"
+          },
+          {
+            "id": "heart",
+            "slot": "figure",
+            "type": "object",
+            "kind": "heart",
+            "at": [6, 4.4],
+            "size": 3.8,
+            "label": "cœur"
+          },
+          {
+            "id": "neuron",
+            "slot": "figure",
+            "type": "object",
+            "kind": "neuron",
+            "at": [18, 4.4],
+            "size": 3.8,
+            "label": "neurone"
+          },
+          {
+            "id": "droplet",
+            "slot": "figure",
+            "type": "object",
+            "kind": "droplet",
+            "at": [30, 4.4],
+            "size": 3.8,
+            "label": "goutte"
+          }
+        ],
+        "beats": [
+          {
+            "id": "b1",
+            "narration": "Chaque pictogramme est tracé au même trait que le reste de la figure.",
+            "duration_ms": 2000,
+            "actions": [
+              {
+                "do": "show",
+                "targets": ["atom", "flask", "dna", "heart", "neuron", "droplet"],
+                "how": "fade",
+                "at": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sizes_living",
+        "index": 1,
+        "role": "example",
+        "title": "Planche C — trois tailles",
+        "layout": "figure",
+        "world": {
+          "x": [0, 36],
+          "y": [0, 15.5]
+        },
+        "elements": [
+          {
+            "id": "atom_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "atom",
+            "at": [3, 11.4],
+            "size": 6
+          },
+          {
+            "id": "flask_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "flask",
+            "at": [9, 11.4],
+            "size": 6
+          },
+          {
+            "id": "dna_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "dna",
+            "at": [15, 11.4],
+            "size": 6
+          },
+          {
+            "id": "heart_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "heart",
+            "at": [21, 11.4],
+            "size": 6
+          },
+          {
+            "id": "neuron_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "neuron",
+            "at": [27, 11.4],
+            "size": 6
+          },
+          {
+            "id": "droplet_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "droplet",
+            "at": [33, 11.4],
+            "size": 6
+          },
+          {
+            "id": "atom_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "atom",
+            "at": [3, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "flask_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "flask",
+            "at": [9, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "dna_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "dna",
+            "at": [15, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "heart_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "heart",
+            "at": [21, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "neuron_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "neuron",
+            "at": [27, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "droplet_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "droplet",
+            "at": [33, 3.6],
+            "size": 1.6
+          }
+        ],
+        "beats": [
+          {
+            "id": "b1",
+            "narration": "Le trait garde la même épaisseur à toutes les tailles.",
+            "duration_ms": 2000,
+            "actions": [
+              {
+                "do": "show",
+                "targets": ["atom_0", "flask_0", "dna_0", "heart_0", "neuron_0", "droplet_0"],
+                "how": "fade",
+                "at": 0
+              },
+              {
+                "do": "show",
+                "targets": ["atom_2", "flask_2", "dna_2", "heart_2", "neuron_2", "droplet_2"],
+                "how": "fade",
+                "at": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

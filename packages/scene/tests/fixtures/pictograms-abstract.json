@@ -1,0 +1,243 @@
+{
+  "language": "fr",
+  "payload": {
+    "version": 1,
+    "plan": {
+      "objective": "Contrôler le dessin des six pictogrammes de la planche D.",
+      "prerequisites": [],
+      "analogy": {
+        "name": "planche",
+        "mapping": "Chaque pictogramme est une vignette de planche de manuel."
+      },
+      "key_rule": {
+        "statement": "Le trait a la même épaisseur quelle que soit la taille du dessin."
+      },
+      "steps": [
+        {
+          "role": "example",
+          "intent": "Montrer la planche.",
+          "visual": "Six pictogrammes étiquetés."
+        }
+      ]
+    },
+    "params": [],
+    "model": {
+      "constants": [],
+      "derived": []
+    },
+    "scenes": [
+      {
+        "id": "plate_abstract",
+        "index": 0,
+        "role": "example",
+        "title": "Planche D — formes, calcul et monnaie",
+        "layout": "figure",
+        "world": {
+          "x": [0, 36],
+          "y": [0, 15.5]
+        },
+        "elements": [
+          {
+            "id": "cone",
+            "slot": "figure",
+            "type": "object",
+            "kind": "cone",
+            "at": [6, 11.6],
+            "size": 3.8,
+            "label": "cône"
+          },
+          {
+            "id": "dice",
+            "slot": "figure",
+            "type": "object",
+            "kind": "dice",
+            "at": [18, 11.6],
+            "size": 3.8,
+            "label": "dé"
+          },
+          {
+            "id": "balance",
+            "slot": "figure",
+            "type": "object",
+            "kind": "balance",
+            "at": [30, 11.6],
+            "size": 3.8,
+            "label": "balance"
+          },
+          {
+            "id": "computer",
+            "slot": "figure",
+            "type": "object",
+            "kind": "computer",
+            "at": [6, 4.4],
+            "size": 3.8,
+            "label": "ordinateur"
+          },
+          {
+            "id": "database",
+            "slot": "figure",
+            "type": "object",
+            "kind": "database",
+            "at": [18, 4.4],
+            "size": 3.8,
+            "label": "base de données"
+          },
+          {
+            "id": "bank",
+            "slot": "figure",
+            "type": "object",
+            "kind": "bank",
+            "at": [30, 4.4],
+            "size": 3.8,
+            "label": "banque"
+          }
+        ],
+        "beats": [
+          {
+            "id": "b1",
+            "narration": "Chaque pictogramme est tracé au même trait que le reste de la figure.",
+            "duration_ms": 2000,
+            "actions": [
+              {
+                "do": "show",
+                "targets": ["cone", "dice", "balance", "computer", "database", "bank"],
+                "how": "fade",
+                "at": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sizes_abstract",
+        "index": 1,
+        "role": "example",
+        "title": "Planche D — trois tailles",
+        "layout": "figure",
+        "world": {
+          "x": [0, 36],
+          "y": [0, 15.5]
+        },
+        "elements": [
+          {
+            "id": "cone_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "cone",
+            "at": [3, 11.4],
+            "size": 6
+          },
+          {
+            "id": "dice_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "dice",
+            "at": [9, 11.4],
+            "size": 6
+          },
+          {
+            "id": "balance_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "balance",
+            "at": [15, 11.4],
+            "size": 6
+          },
+          {
+            "id": "computer_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "computer",
+            "at": [21, 11.4],
+            "size": 6
+          },
+          {
+            "id": "database_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "database",
+            "at": [27, 11.4],
+            "size": 6
+          },
+          {
+            "id": "bank_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "bank",
+            "at": [33, 11.4],
+            "size": 6
+          },
+          {
+            "id": "cone_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "cone",
+            "at": [3, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "dice_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "dice",
+            "at": [9, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "balance_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "balance",
+            "at": [15, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "computer_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "computer",
+            "at": [21, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "database_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "database",
+            "at": [27, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "bank_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "bank",
+            "at": [33, 3.6],
+            "size": 1.6
+          }
+        ],
+        "beats": [
+          {
+            "id": "b1",
+            "narration": "Le trait garde la même épaisseur à toutes les tailles.",
+            "duration_ms": 2000,
+            "actions": [
+              {
+                "do": "show",
+                "targets": ["cone_0", "dice_0", "balance_0", "computer_0", "database_0", "bank_0"],
+                "how": "fade",
+                "at": 0
+              },
+              {
+                "do": "show",
+                "targets": ["cone_2", "dice_2", "balance_2", "computer_2", "database_2", "bank_2"],
+                "how": "fade",
+                "at": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

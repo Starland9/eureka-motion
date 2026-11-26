@@ -3,6 +3,24 @@ import type { SceneContext } from "../composition/context";
 import type { PICTOGRAMS } from "../schema/document";
 import { strokeWidth } from "../primitives/shared/style";
 import { Apple } from "./apple";
+import { Magnet } from "./magnet";
+import { Lens } from "./lens";
+import { Pulley } from "./pulley";
+import { Thermometer } from "./thermometer";
+import { Capacitor } from "./capacitor";
+import { Car } from "./car";
+import { Atom } from "./atom";
+import { Flask } from "./flask";
+import { Dna } from "./dna";
+import { Heart } from "./heart";
+import { Neuron } from "./neuron";
+import { Droplet } from "./droplet";
+import { Cone } from "./cone";
+import { Dice } from "./dice";
+import { Balance } from "./balance";
+import { Computer } from "./computer";
+import { Database } from "./database";
+import { Bank } from "./bank";
 import { Ball } from "./ball";
 import { Basket } from "./basket";
 import { Battery } from "./battery";
@@ -53,6 +71,24 @@ const drawings: Readonly<Record<PictogramKind, ComponentType<DrawingProps>>> = {
   leaf: Leaf,
   coin: Coin,
   basket: Basket,
+  magnet: Magnet,
+  lens: Lens,
+  pulley: Pulley,
+  thermometer: Thermometer,
+  capacitor: Capacitor,
+  car: Car,
+  atom: Atom,
+  flask: Flask,
+  dna: Dna,
+  heart: Heart,
+  neuron: Neuron,
+  droplet: Droplet,
+  cone: Cone,
+  dice: Dice,
+  balance: Balance,
+  computer: Computer,
+  database: Database,
+  bank: Bank,
 };
 
 export function Pictogram({ ctx, kind, x, y, size, colour, opacity = 1 }: PictogramProps) {

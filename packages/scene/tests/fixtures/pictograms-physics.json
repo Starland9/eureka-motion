@@ -1,0 +1,257 @@
+{
+  "language": "fr",
+  "payload": {
+    "version": 1,
+    "plan": {
+      "objective": "Contrôler le dessin des six pictogrammes de la planche B.",
+      "prerequisites": [],
+      "analogy": {
+        "name": "planche",
+        "mapping": "Chaque pictogramme est une vignette de planche de manuel."
+      },
+      "key_rule": {
+        "statement": "Le trait a la même épaisseur quelle que soit la taille du dessin."
+      },
+      "steps": [
+        {
+          "role": "example",
+          "intent": "Montrer la planche.",
+          "visual": "Six pictogrammes étiquetés."
+        }
+      ]
+    },
+    "params": [],
+    "model": {
+      "constants": [],
+      "derived": []
+    },
+    "scenes": [
+      {
+        "id": "plate_physics",
+        "index": 0,
+        "role": "example",
+        "title": "Planche B — physique et mesure",
+        "layout": "figure",
+        "world": {
+          "x": [0, 36],
+          "y": [0, 15.5]
+        },
+        "elements": [
+          {
+            "id": "magnet",
+            "slot": "figure",
+            "type": "object",
+            "kind": "magnet",
+            "at": [6, 11.6],
+            "size": 3.8,
+            "label": "aimant"
+          },
+          {
+            "id": "lens",
+            "slot": "figure",
+            "type": "object",
+            "kind": "lens",
+            "at": [18, 11.6],
+            "size": 3.8,
+            "label": "lentille"
+          },
+          {
+            "id": "pulley",
+            "slot": "figure",
+            "type": "object",
+            "kind": "pulley",
+            "at": [30, 11.6],
+            "size": 3.8,
+            "label": "poulie"
+          },
+          {
+            "id": "thermometer",
+            "slot": "figure",
+            "type": "object",
+            "kind": "thermometer",
+            "at": [6, 4.4],
+            "size": 3.8,
+            "label": "thermomètre"
+          },
+          {
+            "id": "capacitor",
+            "slot": "figure",
+            "type": "object",
+            "kind": "capacitor",
+            "at": [18, 4.4],
+            "size": 3.8,
+            "label": "condensateur"
+          },
+          {
+            "id": "car",
+            "slot": "figure",
+            "type": "object",
+            "kind": "car",
+            "at": [30, 4.4],
+            "size": 3.8,
+            "label": "voiture"
+          }
+        ],
+        "beats": [
+          {
+            "id": "b1",
+            "narration": "Chaque pictogramme est tracé au même trait que le reste de la figure.",
+            "duration_ms": 2000,
+            "actions": [
+              {
+                "do": "show",
+                "targets": ["magnet", "lens", "pulley", "thermometer", "capacitor", "car"],
+                "how": "fade",
+                "at": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sizes_physics",
+        "index": 1,
+        "role": "example",
+        "title": "Planche B — trois tailles",
+        "layout": "figure",
+        "world": {
+          "x": [0, 36],
+          "y": [0, 15.5]
+        },
+        "elements": [
+          {
+            "id": "magnet_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "magnet",
+            "at": [3, 11.4],
+            "size": 6
+          },
+          {
+            "id": "lens_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "lens",
+            "at": [9, 11.4],
+            "size": 6
+          },
+          {
+            "id": "pulley_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "pulley",
+            "at": [15, 11.4],
+            "size": 6
+          },
+          {
+            "id": "thermometer_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "thermometer",
+            "at": [21, 11.4],
+            "size": 6
+          },
+          {
+            "id": "capacitor_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "capacitor",
+            "at": [27, 11.4],
+            "size": 6
+          },
+          {
+            "id": "car_0",
+            "slot": "figure",
+            "type": "object",
+            "kind": "car",
+            "at": [33, 11.4],
+            "size": 6
+          },
+          {
+            "id": "magnet_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "magnet",
+            "at": [3, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "lens_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "lens",
+            "at": [9, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "pulley_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "pulley",
+            "at": [15, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "thermometer_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "thermometer",
+            "at": [21, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "capacitor_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "capacitor",
+            "at": [27, 3.6],
+            "size": 1.6
+          },
+          {
+            "id": "car_2",
+            "slot": "figure",
+            "type": "object",
+            "kind": "car",
+            "at": [33, 3.6],
+            "size": 1.6
+          }
+        ],
+        "beats": [
+          {
+            "id": "b1",
+            "narration": "Le trait garde la même épaisseur à toutes les tailles.",
+            "duration_ms": 2000,
+            "actions": [
+              {
+                "do": "show",
+                "targets": [
+                  "magnet_0",
+                  "lens_0",
+                  "pulley_0",
+                  "thermometer_0",
+                  "capacitor_0",
+                  "car_0"
+                ],
+                "how": "fade",
+                "at": 0
+              },
+              {
+                "do": "show",
+                "targets": [
+                  "magnet_2",
+                  "lens_2",
+                  "pulley_2",
+                  "thermometer_2",
+                  "capacitor_2",
+                  "car_2"
+                ],
+                "how": "fade",
+                "at": 0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

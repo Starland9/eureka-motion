@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { render } from "@testing-library/react";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { SceneFrame } from "../../src/composition/SceneFrame";
@@ -76,8 +76,8 @@ function drawing(kind: PictogramKind, theme: "paper" | "board", props: { colour?
 }
 
 describe("the pictogram library", () => {
-  it("has seventeen kinds", () => {
-    expect(PICTOGRAMS).toHaveLength(17);
+  it("has thirty-five kinds", () => {
+    expect(PICTOGRAMS).toHaveLength(35);
   });
 
   it("draws every kind differently, with nothing but plain strokes", () => {
@@ -352,30 +352,33 @@ describe("object primitive", () => {
   });
 });
 
-describe("pictogram snapshot document", () => {
-  const raw = JSON.parse(
-    readFileSync(join(import.meta.dirname, "../fixtures/pictograms.json"), "utf8"),
-  );
-  const document = DocumentSchema.parse(raw.payload);
-  const objects = document.scenes.flatMap((scene) =>
+describe("pictogram snapshot documents", () => {
+  const folder = join(import.meta.dirname, "../fixtures");
+  const raws = readdirSync(folder)
+    .filter((name) => /^pictograms(-.+)?\.json$/.test(name))
+    .sort()
+    .map((name) => JSON.parse(readFileSync(join(folder, name), "utf8")));
+  const scenes = raws.flatMap((raw) => DocumentSchema.parse(raw.payload).scenes);
+  const objects = scenes.flatMap((scene) =>
     scene.elements.filter((element): element is ElementOf<"object"> => element.type === "object"),
   );
 
-  it("satisfies the document schema in figure layout, with at most six labels a scene", () => {
-    expect(raw.language).toBe("fr");
-    for (const scene of document.scenes) {
+  it("satisfy the document schema in figure layout, with at most six labels a scene", () => {
+    expect(raws.length).toBeGreaterThan(1);
+    for (const raw of raws) expect(raw.language).toBe("fr");
+    for (const scene of scenes) {
       expect(scene.layout).toBe("figure");
       expect(scene.elements.filter((e) => "label" in e && e.label).length).toBeLessThanOrEqual(6);
     }
   });
 
-  it("lays out every kind of the library, labelled", () => {
+  it("lay out every kind of the library, labelled", () => {
     const labelled = new Set(objects.filter((object) => object.label).map((object) => object.kind));
     expect([...labelled].sort()).toEqual([...PICTOGRAMS].sort());
   });
 
-  it("renders every scene in both themes without gradient, filter or image", () => {
-    for (const scene of document.scenes) {
+  it("render every scene in both themes without gradient, filter or image", () => {
+    for (const scene of scenes) {
       for (const name of THEME_NAMES) {
         for (const element of scene.elements) {
           const { container, unmount } = renderElement(
